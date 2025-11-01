@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgery Analysis | Result</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 30px;
+      text-align: center;
+    }
+    h1 {
+      color: #2563EB;
+    }
+    .img-box {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+    .img-box img {
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .img-box img:hover {
+      transform: scale(1.05);
+    }
+    .result-text {
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+    .forged { color: #DC2626; font-weight: 600; }
+    .original { color: #16A34A; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Forgery Analysis Result</h1>
+
+    <div class="result-text">
+      {% if aclass == 'Forged' %}
+        <p>This image is <span class="forged">Tampered</span> with {{ ascore }}% confidence.</p>
+      {% else %}
+        <p>This image is <span class="original">Authentic</span> with {{ ascore }}% confidence.</p>
+      {% endif %}
+    </div>
+
+    <div class="img-box">
+      <div>
+        <h3>Uploaded Image</h3>
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Image">
+      </div>
+      <div>
+        <h3>ELA Highlight Map</h3>
+        <img src="{{ url_for('static', filename='uploads/' + ela_filename) }}" alt="ELA Result">
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px;">Prediction Confidence</h3>
+    <img src="{{ url_for('static', filename='uploads/' + prob_plot) }}" alt="Probability Plot" style="max-width:400px;">
+
+    <div style="margin-top:40px;">
+      <a href="{{ url_for('home') }}" style="text-decoration:none; color:white; background:#2563EB; padding:12px 25px; border-radius:8px;">Upload Another</a>
+    </div>
+  </div>
+</body>
+</html>
